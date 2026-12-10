@@ -72,6 +72,7 @@
     <h2 class="list-element">Special Thanks to:</h2>
     <ul class="ml-4 md:ml-10 my-2">
         <li class="list-element"><a href="https://www.instagram.com/kuro.tsuki.39/" target="_blank">Kuro:</a> for having a high biomass</li>
+        <li class="list-element"><a href="https://www.instagram.com/_au.m7/" target="_blank">qwerty:</a> cuz he's femboy</li>
     </ul>
 </article>
 
