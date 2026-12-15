@@ -1,11 +1,72 @@
 <script lang="ts">
     import Typewriter from "$lib/components/Typewriter.svelte";
+    import { onMount } from "svelte";
+    import { type Commit, loadActivity, getActivity } from "$lib/stores/activity.svelte";
+
+    const coolStuff = {
+        languages: [
+            { name: "Zig", desc: "quite comfortable while being actually low level!! (unlike shitty, ahem, rust..)", url: "https://ziglang.org/" },
+            { name: "Go", desc: "Good performance for and ease of use!", url: "https://go.dev/" },
+            { name: "Crystal", desc: "I love the name :3", url: "https://crystal-lang.org/" },
+            { name: "Typescript", desc: "lowk my mommy", url: "https://www.typescriptlang.org/" },
+        ],
+        technologies: [
+            { name: "Svelte", desc: "Sexiest Framework of all time", url: "https://svelte.dev/" },
+            { name: "Actix", desc: "Quite magical but.. it's magical!", url: "https://actix.rs/" },
+            { name: "Elysia", desc: "Same as above, ya lmagic!!!", url: "https://elysiajs.com/" },
+            { name: "Capacitor", desc: "Aura, until you learn java (don't)", url: "https://capacitorjs.com/" },
+            { name: "OpenGL", desc: "Cool stuff", url: "https://www.opengl.org/" },
+            { name: "Raylib", desc: "simpler cool stuff", url: "https://www.raylib.com/" },
+        ],
+        tools: [
+            { name: "nvim", desc: "awesome editor", url: "https://neovim.io/" },
+            { name: "aerc", desc: "Who uses gmail nowadays?", url: "https://aerc-mail.org/" },
+            { name: "tmux", desc: "terminal os?", url: "https://github.com/tmux/tmux" },
+            { name: "opencode", desc: "ya lvibe coder!", url: "https://opencode.ai/" },
+            { name: "fish", desc: "peak shell", url: "https://fishshell.com/" },
+        ],
+    };
+
+
+    let activity = $state<Commit[]>([]);
+    let showMore = $state(false);
+
+    const relativeTime = (date: string) => {
+        const seconds = Math.floor(
+            (new Date(date).getTime() - Date.now()) / 1000
+        );
+
+        const units = [
+            ["year", 31536000],
+            ["month", 2592000],
+            ["week", 604800],
+            ["day", 86400],
+            ["hour", 3600],
+            ["minute", 60]
+        ] as const;
+
+        for (const [unit, value] of units) {
+            const amount = Math.round(seconds / value);
+
+            if (Math.abs(amount) >= 1)
+                return new Intl.RelativeTimeFormat("en", {
+                    numeric: "auto"
+                }).format(amount, unit);
+        }
+
+        return "just now";
+    };
+
+    onMount(async () => {
+        await loadActivity();
+        activity = getActivity();
+    });
 </script>
 
 <h1 class="before-deco"><Typewriter text="Kuru Kuru!" /></h1>
 <article class="before-deco">
     <p>
-        Hi! I'm <b>Yuki</b>, I make stuff from time to time and I'm kinda osu addict, Nice to have you here!
+        Hi! I'm <b>Yuki</b>, I make stuff from time to time and I'm kinda <a href="https://osu.ppy.sh" target="_blank">osu</a> addict, Nice to have you here!
     </p>
     <p>
         I should rewrite this at some point.
@@ -16,48 +77,100 @@
 </article>
 
 <article class="sub before-deco">
-    <h2 class="list-element">Skills:</h2>
+    <h2 class="list-element">recent activity:</h2>
 
-    <section class="skills flex flex-wrap md:ml-8 my-2">
-        <ul class="flex-1">
-            <h3>Languages:</h3>
-            <li class="list-element text-base">Rust</li>
-            <li class="list-element text-base">Javascript/Typescript (bun/node)</li>
-            <li class="list-element text-base">Dart</li>
-            <li class="list-element text-base">Python</li>
-            <li class="list-element text-base">Zig</li>
-            <li class="list-element text-base">C/C++</li>
-            <li class="list-element text-base">Assembly (linux x86_64)</li>
-            <li class="list-element text-base">HTML/CSS (Pug/Sass)</li>
-            <li class="list-element text-base">Well any language is fine.</li>
-        </ul>
+    <section class="md:ml-4 my-3 divide-y divide-current/10">
+        {#each activity.slice(0, showMore? undefined : Math.min(5, activity.length)) as commit}
+            <div class="py-3 flex gap-3">
+                {#if commit.avatar}
+                    <img
+                        src={commit.avatar}
+                        alt=""
+                        class="w-7 h-7 rounded-md object-cover shrink-0"
+                    />
+                {:else}
+                    <div class="w-7 h-7 rounded-md bg-current/10 shrink-0"></div>
+                {/if}
 
-        <ul class="flex-1">
-            <h3>Frameworks and libraries:</h3>
-            <li class="list-element text-base">Angular</li>
-            <li class="list-element text-base">Svelte</li>
-            <li class="list-element text-base">Basic React</li>
-            <li class="list-element text-base">Express.JS</li>
-            <li class="list-element text-base">Elysia</li>
-            <li class="list-element text-base">Actix</li>
-            <li class="list-element text-base">Sveltekit</li>
-            <li class="list-element text-base">Flutter</li>
-            <li class="list-element text-base">Electron</li>
-            <li class="list-element text-base">Capacitor</li>
-            <li class="list-element text-base">Tailwind CSS</li>
-            <li class="list-element text-base">Phaser.Js</li>
-            <li class="list-element text-base">OpenGL</li>
-            <li class="list-element text-base">Everything as well.</li>
-        </ul>
+                <div class="min-w-0 flex-1">
+                    <div class="text-sm leading-6">
+                        {#if commit.authorUrl}
+                            <a href={commit.authorUrl} target="_blank" rel="noopener noreferrer"
+                                class="underline">
+                                {commit.author}
+                            </a>
+                        {:else}
+                            <span>{commit.author}</span>
+                        {/if}
 
-        <ul class="flex-1">
-            <h3>Tools:</h3>
-            <li class="list-element text-base">Linux</li>
-            <li class="list-element text-base">Postgres</li>
-            <li class="list-element text-base">Redis</li>
-            <li class="list-element text-base">Vim</li>
-            <li class="list-element text-base">hands?</li>
-        </ul>
+                        <span>committed to</span>
+
+                        <a href={commit.repoUrl} target="_blank" rel="noopener noreferrer"
+                            class="underline">
+                            {commit.repo}
+                        </a>
+
+                        <span class="opacity-70">
+                            {relativeTime(commit.date)}
+                        </span>
+                    </div>
+
+                    <div class="mt-1 flex items-start gap-2">
+                        <span class="text-xs font-mono rounded px-2 py-1 bg-current/10 shrink-0">
+                            {commit.hash}
+                        </span>
+
+                        <a
+                            href={commit.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="underline min-w-0 wrap-break-words"
+                        >
+                            {commit.message}
+                        </a>
+                    </div>
+
+                    {#if commit.description}
+                        <p class="text-sm opacity-70 mt-1 whitespace-pre-wrap wrap-break-words">
+                            {commit.description}
+                        </p>
+                    {/if}
+                </div>
+
+                <a
+                    href={commit.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="View commit"
+                    class="opacity-50 hover:opacity-100 shrink-0"
+                >
+                    <!-- Keep your existing SVG here -->
+                </a>
+            </div>
+        {/each}
+    </section>
+    <a href="#" class="w-full text-center md:text-left underline md:ml-8 mb-2 block" onclick={() => showMore = !showMore}>Show { showMore? "Less" : "More" }</a>
+</article>
+
+<article class="sub before-deco">
+    <h2 class="list-element">things I like:</h2>
+
+    <section class="skills md:ml-8 my-2">
+        {#each Object.entries(coolStuff) as [category, items]}
+            <ul class="flex-1">
+                <h3>{category}:</h3>
+                {#each items as item}
+                    <li class="list-element ml-2 text-base">
+                        <a href={item.url} target="_blank" rel="noopener noreferrer">
+                            <b>{item.name}:</b>
+                        </a>
+                        {#if item.desc}
+                            <span>{item.desc}.</span>
+                        {/if}
+                    </li>
+                {/each}
+            </ul>
+        {/each}
     </section>
 </article>
 
@@ -74,8 +187,8 @@
 <article class="sub before-deco">
     <h2 class="list-element">Special Thanks to:</h2>
     <ul class="ml-4 md:ml-10 my-2">
-        <li class="list-element"><a href="https://www.instagram.com/kuro.tsuki.39/" target="_blank">Kuro:</a> for having a high biomass</li>
-        <li class="list-element"><a href="https://www.instagram.com/_au.m7/" target="_blank">qwerty:</a> my favorite femboy</li>
+        <li class="list-element"><a href="https://www.instagram.com/delta_equalled_13/" target="_blank">Kuro:</a> for having a high biomass</li>
+        <li class="list-element"><a href="https://www.instagram.com/_au.m7/" target="_blank">qwerty:</a> idk he's funny</li>
     </ul>
 </article>
 
