@@ -5,7 +5,10 @@
 <h1 class="before-deco"><Typewriter text="Kuru Kuru!" /></h1>
 <article class="before-deco">
     <p>
-        Hi! I'm <b>Yuki</b>— a developer who makes some stuff, I also play osu a lot.. like a really a lot!, Nice to have you here!
+        Hi! I'm <b>Yuki</b>, I make stuff from time to time and I'm kinda osu addict, Nice to have you here!
+    </p>
+    <p>
+        I should rewrite this at some point.
     </p>
     <p>
         I love low level stuff and I'm always happy to see the entire tech community burn due to bad engineers and bad decisions!
@@ -72,7 +75,7 @@
     <h2 class="list-element">Special Thanks to:</h2>
     <ul class="ml-4 md:ml-10 my-2">
         <li class="list-element"><a href="https://www.instagram.com/kuro.tsuki.39/" target="_blank">Kuro:</a> for having a high biomass</li>
-        <li class="list-element"><a href="https://www.instagram.com/_au.m7/" target="_blank">qwerty:</a> cuz he's femboy</li>
+        <li class="list-element"><a href="https://www.instagram.com/_au.m7/" target="_blank">qwerty:</a> my favorite femboy</li>
     </ul>
 </article>
 
