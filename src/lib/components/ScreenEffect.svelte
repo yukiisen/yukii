@@ -11,20 +11,20 @@
 <div class="scanlines scan2"></div>
 
 <div class="music-effect h-full w-full overflow-hidden fixed z-1">
-    <div class={`circle w-90/100 md:w-45/100 flex justify-center items-center -translate-[50%] border-b-3 border-r-3 duration-1500 ${loaded? 'rotate-0' : 'rotate-180'}`}>
-        <div class="mini circle border-b-3 border-r-3 rotate-10"></div>
+    <div class={`circle w-90/100 md:w-45/100 flex justify-center items-center -translate-[50%] border-b-4 border-r-4 duration-1500 ${loaded? 'rotate-0' : 'rotate-180'}`}>
+        <div class="mini circle border-b-4 border-r-4 rotate-10"></div>
     </div>
-    <div class={`circle w-90/100 md:w-45/100 delay-500 flex justify-center items-center bottom-0 right-0 border-l-3 border-t-3 translate-[50%] duration-1500 ${loaded? 'rotate-0' : 'rotate-180'}`}>
-        <div class="mini circle border-l-3 border-t-3 rotate-10"></div>
+    <div class={`circle w-90/100 md:w-45/100 delay-500 flex justify-center items-center bottom-0 right-0 border-l-4 border-t-4 translate-[50%] duration-1500 ${loaded? 'rotate-0' : 'rotate-180'}`}>
+        <div class="mini circle border-l-4 border-t-4 rotate-10"></div>
     </div>
 
-    <div class={`line right-10 duration-1000 ${loaded? 'show' : ''}`}></div>
-    <div class={`line left-10 duration-1000 ${loaded? 'show' : ''}`}></div>
+    <div class={`line right-18 duration-1000 ${loaded? 'show' : ''}`}></div>
+    <div class={`line left-18 duration-1000 ${loaded? 'show' : ''}`}></div>
     <div class={`line duration-1000 ${loaded? 'show' : ''}`}></div>
 
 
-    <div class={`line right right-10 duration-1000 ${loaded? 'show' : ''}`}></div>
-    <div class={`line right left-10 duration-1000 ${loaded? 'show' : ''}`}></div>
+    <div class={`line right right-18 duration-1000 ${loaded? 'show' : ''}`}></div>
+    <div class={`line right left-18 duration-1000 ${loaded? 'show' : ''}`}></div>
     <div class={`line right duration-1000 ${loaded? 'show' : ''}`}></div>
 </div>
 
@@ -53,14 +53,20 @@
         border-color: var(--color-text);
     }
 
+    .circle:not(.mini) {
+        scale: 1.05;
+
+        &:first-of-type { scale: 1.15; }
+    }
+
     .circle.mini {
         position: static;
-        width: 90%;
+        width: 80%;
         opacity: 1;
     }
 
     .music-effect div {
-        opacity: .2;
+        opacity: 15%;
         z-index: 2;
     }
 
@@ -70,7 +76,7 @@
 
     .music-effect .line {
         position: absolute;
-        height: 3px;
+        height: 4px;
         background-color: var(--color-text);
         transform-origin: top left;
         rotate: 45deg;
