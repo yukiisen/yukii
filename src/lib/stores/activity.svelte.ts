@@ -31,22 +31,25 @@ export type Commit = {
     message: string;
     description: string;
 
+    date: string;
+};
+
+export type Contibution = {
+    repo: string;
+    repoUrl: string;
     author: string;
     avatar: string | null;
     authorUrl: string | null;
 
-    date: string;
+    commits: Commit[]
+}
 
-    repo: string;
-    repoUrl: string;
-};
-
-let activity = $state<Commit[]>([]);
+let activity = $state<Contibution[]>([]);
 let loaded = false;
 let loading: Promise<void> | null = null;
 
-function extractActivity(data: GitHubSearchResponse): Commit[] {
-    return data.items.map(item => ({
+function extractActivity(data: GitHubSearchResponse): Contibution[] {
+    const base = data.items.map(item => ({
         sha: item.sha,
         hash: item.sha.slice(0, 10),
         url: item.html_url,
@@ -63,6 +66,38 @@ function extractActivity(data: GitHubSearchResponse): Commit[] {
         repo: item.repository.full_name,
         repoUrl: item.repository.html_url,
     })).filter(commit => commit.author == config.githubUsername);
+
+    const out: Contibution[] = [];
+
+    for (const commit of base) {
+        if (out.length == 0) {
+            out.push({
+                repo: commit.repo,
+                repoUrl: commit.repoUrl,
+                author: commit.author,
+                authorUrl: commit.authorUrl,
+                avatar: commit.avatar,
+                commits: [ commit ]
+            });
+
+            continue;
+        }
+
+        if (out[out.length - 1].repo == commit.repo) {
+            out[out.length - 1].commits.push(commit);
+        } else {
+            out.push({
+                repo: commit.repo,
+                repoUrl: commit.repoUrl,
+                author: commit.author,
+                authorUrl: commit.authorUrl,
+                avatar: commit.avatar,
+                commits: [ commit ]
+            });
+        }
+    }
+
+    return out;
 }
 
 export async function loadActivity() {

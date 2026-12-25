@@ -1,7 +1,7 @@
 <script lang="ts">
     import Typewriter from "$lib/components/Typewriter.svelte";
     import { onMount } from "svelte";
-    import { type Commit, loadActivity, getActivity } from "$lib/stores/activity.svelte";
+    import { type Contibution, loadActivity, getActivity } from "$lib/stores/activity.svelte";
 
     const coolStuff = {
         languages: [
@@ -28,7 +28,7 @@
     };
 
 
-    let activity = $state<Commit[]>([]);
+    let activity = $state<Contibution[]>([]);
     let showMore = $state(false);
 
     const relativeTime = (date: string) => {
@@ -80,11 +80,11 @@
     <h2 class="list-element">recent activity:</h2>
 
     <section class="md:ml-4 my-3 divide-y divide-current/10">
-        {#each activity.slice(0, showMore? undefined : Math.min(5, activity.length)) as commit}
+        {#each activity.slice(0, showMore? undefined : Math.min(5, activity.length)) as contrib}
             <div class="py-3 flex gap-3">
-                {#if commit.avatar}
+                {#if contrib.avatar}
                     <img
-                        src={commit.avatar}
+                        src={contrib.avatar}
                         alt=""
                         class="w-7 h-7 rounded-md object-cover shrink-0"
                     />
@@ -93,63 +93,59 @@
                 {/if}
 
                 <div class="min-w-0 flex-1">
-                    <div class="text-sm leading-6">
-                        {#if commit.authorUrl}
-                            <a href={commit.authorUrl} target="_blank" rel="noopener noreferrer"
+                    <div class="text-base! leading-6">
+                        {#if contrib.authorUrl}
+                            <a href={contrib.authorUrl} target="_blank" rel="noopener noreferrer"
                                 class="underline">
-                                {commit.author}
+                                {contrib.author}
                             </a>
                         {:else}
-                            <span>{commit.author}</span>
+                            <span>{contrib.author}</span>
                         {/if}
 
-                        <span>committed to</span>
+                        <span>contribted to</span>
 
-                        <a href={commit.repoUrl} target="_blank" rel="noopener noreferrer"
+                        <a href={contrib.repoUrl} target="_blank" rel="noopener noreferrer"
                             class="underline">
-                            {commit.repo}
+                            {contrib.repo}
                         </a>
 
                         <span class="opacity-70">
-                            {relativeTime(commit.date)}
+                            {relativeTime(contrib.commits[contrib.commits.length - 1].date)}
                         </span>
                     </div>
 
-                    <div class="mt-1 flex items-start gap-2">
-                        <span class="text-xs font-mono rounded px-2 py-1 bg-current/10 shrink-0">
-                            {commit.hash}
-                        </span>
+                    <ul>
+                        {#each contrib.commits.slice(0, 5) as commit}
+                            <li class="py-0.5">
+                                <div class="mt-1 flex items-start gap-2">
+                                    <span class="text-[10px] font-mono! rounded px-2 py-1 bg-current/10 shrink-0">
+                                        {commit.hash}
+                                    </span>
 
-                        <a
-                            href={commit.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="underline min-w-0 wrap-break-words"
-                        >
-                            {commit.message}
-                        </a>
-                    </div>
+                                    <a
+                                        href={commit.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-base underline min-w-0 wrap-break-words"
+                                    >
+                                        {commit.message}
+                                    </a>
+                                </div>
 
-                    {#if commit.description}
-                        <p class="text-sm opacity-70 mt-1 whitespace-pre-wrap wrap-break-words">
-                            {commit.description}
-                        </p>
-                    {/if}
+                                {#if commit.description}
+                                    <p class="text-sm! opacity-70 mt-1 whitespace-pre-wrap wrap-break-words">
+                                        {commit.description}
+                                    </p>
+                                {/if}
+                            </li>
+                        {/each}
+                    </ul>
                 </div>
-
-                <a
-                    href={commit.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="View commit"
-                    class="opacity-50 hover:opacity-100 shrink-0"
-                >
-                    <!-- Keep your existing SVG here -->
-                </a>
             </div>
         {/each}
     </section>
-    <a href="#" class="w-full text-center md:text-left underline md:ml-8 mb-2 block" onclick={() => showMore = !showMore}>Show { showMore? "Less" : "More" }</a>
+    <button class="w-full text-center md:text-left underline md:ml-8 mb-2 block" onclick={() => showMore = !showMore}>Show { showMore? "Less" : "More" }</button>
 </article>
 
 <article class="sub before-deco">
